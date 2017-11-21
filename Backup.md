@@ -32,8 +32,10 @@ Logrotate is picky about the file mode of the conf file: `chmod 644 /etc/logrota
 
 And it will not create missing directories: `mkdir /var/lib/sausagewiki-backup`
 
-You can now add it to crontab (with `crontab -e`):
+At this point it is worth manually invoking logrotate with the verbose flag to see that it works: `/usr/sbin/logrotate -v -s /var/lib/logrotate-sausagewiki.status /etc/logrotate-sausagewiki.conf`.
+
+Assuming everything went well, you are now ready to add it to crontab (with `crontab -e`):
 
 ```
-00 02 * * * /bin/systemctl stop sausagewiki && /usr/sbin/logrotate -s /var/lib/logrotate-sausagewiki.status /etc/logrotate-sausagewiki.conf && /bin/systemctl start sausagewiki
+00 02 * * * /usr/sbin/logrotate -s /var/lib/logrotate-sausagewiki.status /etc/logrotate-sausagewiki.conf
 ```
