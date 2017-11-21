@@ -28,7 +28,7 @@ compressext .xz
 }
 ```
 
-Logrotate is picky about the file mode of the conf file: `chmod 644 /etc/logrotate.conf`
+Logrotate is picky about the file mode of the conf file: `chmod 644 /etc/logrotate-sausagewiki.conf`
 
 And it will not create missing directories: `mkdir /var/lib/sausagewiki-backup`
 
