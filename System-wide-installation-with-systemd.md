@@ -35,3 +35,9 @@ This is a cook-book for setting up a system install of Sausagewiki with systemd 
         proxy_http_version 1.1;
     }
     ```
+
+Variations
+==========
+To run multiple wikis, create more systemd service-files like in step 4. Make sure the different instances listen on different ports (change the number in the `-p 7777` argument) and are backed to different database files (`/var/lib/sausagewiki/$INSTANCE.db`).
+
+In step 7, we configure nginx to proxy the wiki behind the path `/wiki/`. This prefix could be anything, including `/` if you wanted to make the wiki available on your root. Make sure both the `location`-path and the `proxy_pass` URL end in `/`.
