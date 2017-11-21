@@ -2,15 +2,15 @@ To make a backup of a Sausagewiki instance, you only need to make a copy of the 
 
 However, SQLite is [not immune to corruption](https://www.sqlite.org/howtocorrupt.html#_backup_or_restore_while_a_transaction_is_active) due to changes happening while copying the database file. For now, it is therefore recommended that you _terminate_ Sausagewiki before making a backup (but see [issue #48](https://github.com/maghoff/sausagewiki/issues/48)).
 
-If you don't have a working backup system already, a simple scheme could be implemented with `logrotate`. Create `/etc/logrotate-sausagewiki.conf`:
+If you don't have a working backup system already, a simple scheme could be implemented with `logrotate`. Create `/etc/logrotate.d/sausagewiki`:
 
 ```
-compress
-compresscmd /usr/bin/xz
-uncompresscmd /usr/bin/unxz
-compressext .xz
-
 /var/lib/sausagewiki/sausagewiki.db {
+    compress
+    compresscmd /usr/bin/xz
+    uncompresscmd /usr/bin/unxz
+    compressext .xz
+
     copy
     rotate 7
     daily
@@ -28,14 +28,10 @@ compressext .xz
 }
 ```
 
-Logrotate is picky about the file mode of the conf file: `chmod 644 /etc/logrotate-sausagewiki.conf`
+Logrotate is picky about the file mode of the conf file: `chmod 644 /etc/logrotate.d/sausagewiki`
 
 And it will not create missing directories: `mkdir /var/lib/sausagewiki-backup`
 
-At this point it is worth manually invoking logrotate with the verbose flag to see that it works: `/usr/sbin/logrotate -v -s /var/lib/logrotate-sausagewiki.status /etc/logrotate-sausagewiki.conf`.
+Do a dry-run to see that everything seems in order: `logrotate -d /etc/logrotate.d/sausagewiki`
 
-Assuming everything went well, you are now ready to add it to crontab (with `crontab -e`):
-
-```
-00 02 * * * /usr/sbin/logrotate -s /var/lib/logrotate-sausagewiki.status /etc/logrotate-sausagewiki.conf
-```
+From now on, your Sausagewiki instance should be automatically backed up every night.
