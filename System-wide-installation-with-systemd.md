@@ -30,7 +30,7 @@ This is a cook-book for setting up a system install of Sausagewiki with systemd 
  7. At this point Sausagewiki should be running and accessible at <http://localhost:7777/> locally. More likely than not, you'll want to set up a reverse proxy in front of Sausagewiki, for example to get HTTPS. If you are using nginx, a `location` section such as the following will do the trick:
 
     ```
-    location /wiki/ {
+    location / {
         proxy_pass http://127.0.0.1:7777/;
         proxy_http_version 1.1;
     }
@@ -40,4 +40,4 @@ Variations
 ==========
 To run multiple wikis, create more systemd service-files like in step 4. Make sure the different instances listen on different ports (change the number in the `-p 7777` argument) and are backed to different database files (`/var/lib/sausagewiki/$INSTANCE.db`).
 
-In step 7, we configure nginx to proxy the wiki behind the path `/wiki/`. This prefix could be anything, including `/` if you wanted to make the wiki available on your root. Make sure both the `location`-path and the `proxy_pass` URL end in `/`.
+In step 7, we configure nginx to proxy the wiki at `/`. This prefix could be anything, for example `/wiki/`. Just make sure the `location`-path and the `proxy_pass` URL both end in `/`.
