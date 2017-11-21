@@ -40,4 +40,11 @@ Variations
 ==========
 To run multiple wikis, create more systemd service-files like in step 4. Make sure the different instances listen on different ports (change the number in the `-p 7777` argument) and are backed to different database files (`/var/lib/sausagewiki/$INSTANCE.db`).
 
-In step 7, we configure nginx to proxy the wiki at `/`. This prefix could be anything, for example `/wiki/`. Just make sure the `location`-path and the `proxy_pass` URL both end in `/`.
+In step 7, we configure nginx to proxy the wiki at `/`. This prefix could be anything, for example `/wiki/`. Just make sure the `location`-path and the `proxy_pass` URL both end in `/`:
+
+    ```
+    location /wiki/ {
+        proxy_pass http://127.0.0.1:7777/;
+        proxy_http_version 1.1;
+    }
+    ```
