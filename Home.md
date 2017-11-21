@@ -1,1 +1,1 @@
-Welcome to the sausagewiki wiki!
+ * [System wide installation with systemd](System-wide-installation-with-systemd)
