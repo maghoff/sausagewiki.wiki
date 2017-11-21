@@ -36,6 +36,8 @@ This is a cook-book for setting up a system install of Sausagewiki with systemd 
     }
     ```
 
+ 8. To upgrade to new versions of Sausagewiki, download the executable as in step 1 and restart your service: `systemctl restart sausagewiki`.
+
 Variations
 ==========
 To run multiple wikis, create more systemd service-files like in step 4. Make sure the different instances listen on different ports (change the number in the `-p 7777` argument) and are backed to different database files (`/var/lib/sausagewiki/$INSTANCE.db`).
