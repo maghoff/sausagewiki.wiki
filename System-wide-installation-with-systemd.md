@@ -42,9 +42,9 @@ To run multiple wikis, create more systemd service-files like in step 4. Make su
 
 In step 7, we configure nginx to proxy the wiki at `/`. This prefix could be anything, for example `/wiki/`. Just make sure the `location`-path and the `proxy_pass` URL both end in `/`:
 
-    ```
-    location /wiki/ {
-        proxy_pass http://127.0.0.1:7777/;
-        proxy_http_version 1.1;
-    }
-    ```
+```
+location /wiki/ {
+    proxy_pass http://127.0.0.1:7777/;
+    proxy_http_version 1.1;
+}
+```
