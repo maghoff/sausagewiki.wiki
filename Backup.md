@@ -11,12 +11,20 @@ uncompresscmd /usr/bin/unxz
 compressext .xz
 
 /var/lib/sausagewiki/sausagewiki.db {
-	copy
-	rotate 7
-	daily
-	olddir /var/lib/sausagewiki-backup
-	dateext
-	extension .db
+    copy
+    rotate 7
+    daily
+    olddir /var/lib/sausagewiki-backup
+    dateext
+    extension .db
+
+    prerotate
+        /bin/systemctl stop sausagewiki
+    endscript
+
+    postrotate
+        /bin/systemctl start sausagewiki
+    endscript
 }
 ```
 
