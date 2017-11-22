@@ -36,4 +36,4 @@ And it will not create missing directories: `mkdir /var/lib/sausagewiki-backup`
 
 Do a dry-run to see that everything seems in order: `logrotate -d /etc/logrotate.d/sausagewiki`
 
-From now on, your Sausagewiki instance should be automatically backed up every night.
+From now on, your Sausagewiki instance should be automatically backed up into `/var/lib/sausagewiki-backup/` every night, keeping the 7 last copies. These files are not in use by any process and can be copied to other media (for example with `rsync`) without further consideration.
