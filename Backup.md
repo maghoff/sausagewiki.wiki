@@ -4,7 +4,7 @@ However, SQLite is [not immune to corruption](https://www.sqlite.org/howtocorrup
 
 Example with `logrotate`
 ------------------------
-If you don't have a working backup system already, a simple scheme could be implemented with `logrotate`. Create `/etc/logrotate.d/sausagewiki`:
+If you don't have a working backup system already, a simple scheme could be implemented with `logrotate`. This example assumes you manage your Sausagewiki instance with [systemd](https://github.com/maghoff/sausagewiki/wiki/System-wide-installation-with-systemd). Create `/etc/logrotate.d/sausagewiki`:
 
 ```
 /var/lib/sausagewiki/sausagewiki.db {
