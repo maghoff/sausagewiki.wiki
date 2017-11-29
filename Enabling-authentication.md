@@ -2,6 +2,10 @@ Sausagewiki itself does not implement authentication or authorization. In this
 document we will explore how to meaningfully add this in front of Sausagewiki
 using nginx.
 
+ 1. [Basic Auth](#basic-auth)
+    1. [Limit writes only](#limit-writes-only)
+ 2. [Third party authentication providers](#third-party-authentication-providers)
+
 Basic Auth
 ==========
 The simplest scheme is to enable HTTP Basic Authentication. Your `location`
