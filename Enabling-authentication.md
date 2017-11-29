@@ -6,6 +6,7 @@ using nginx.
     1. [Recording authors](#recording-authors)
     2. [Limit writes only](#limit-writes-only)
  2. [Third party authentication providers](#third-party-authentication-providers)
+    1. [Recording authors](#recording-authors-1)
 
 Basic Auth
 ==========
@@ -80,3 +81,25 @@ For other authentication schemes, it is possible to use third party modules:
  2. Custom authentication providers can be invoked with nginx's
     [auth_request](http://nginx.org/en/docs/http/ngx_http_auth_request_module.html)
     directive
+
+Recording authors
+-----------------
+For a setup with `auth_request` you can extract the relevant user identity
+information from the HTTP response headers from the authentication provider:
+
+    auth_request_set $user $upstream_http_x_auth_request_user;
+
+This directive instructs nginx to set the variable `$user` to the contents of the
+`X-Auth-Request-User` header in the response from your chosen authentication
+provider. The correct header name depends on the authentication provider, adjust
+as necessary.
+
+To forward this value to Sausagewiki, set it in the `X-Identity` header.
+
+    proxy_set_header X-Identity $user;
+
+Sausagewiki must be started with the `--trust-identity` command line argument to
+read this value.
+
+With this configured, all changes to the wiki will be signed with the signed in
+user name.
