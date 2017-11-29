@@ -7,6 +7,7 @@ using nginx.
     2. [Limit writes only](#limit-writes-only)
  2. [Third party authentication providers](#third-party-authentication-providers)
     1. [Recording authors](#recording-authors-1)
+    2. [Limit writes only](#limit-writes-only-1)
 
 Basic Auth
 ==========
@@ -103,3 +104,9 @@ read this value.
 
 With this configured, all changes to the wiki will be signed with the signed in
 user name.
+
+Limit writes only
+-----------------
+The `limit_except` directive we used with Basic authentication above only works
+with `auth_basic` and not with `auth_request`. To limit write-access only, the
+authentication provider has to implement this feature.
