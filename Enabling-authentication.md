@@ -30,9 +30,12 @@ passwords are hashed, and you can generate hashes with the command line
     PASSWORD="$(openssl passwd -apr1)"
     echo "$USER:$PASSWORD" >> /etc/nginx/basic_auth
 
-This sets up your wiki instance to require login for any access. Sausagewiki
-can also record the given username as the author of any changes to the wiki.
-To enable this, we need to make two changes:
+This sets up your wiki instance to require login for any access.
+
+Recording authors
+-----------------
+Sausagewiki can also record the given username as the author of any changes to
+the wiki. To enable this, we need to make two changes:
 
  1. Add `proxy_set_header X-Identity $remote_user;` to the nginx config
  2. Add `--trust-identity` to the command line arguments of Sausagewiki. This
