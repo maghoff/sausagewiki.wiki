@@ -1,6 +1,6 @@
 This is a cook-book for setting up a system install of Sausagewiki with systemd on Linux. Many alternative configurations could be achieved by tweaking these instructions, for example running multiple instances simultaneously or running Sausagewiki as a "normal" user.
 
- 1. Download [a prebuilt binary](https://github.com/maghoff/sausagewiki/releases/latest), decompress it with `xz -d sausagewiki.xz` and put it into `/usr/local/bin/`. Execute `chmod a+x /usr/local/bin/sausagewiki`.
+ 1. Download [a prebuilt binary](https://github.com/maghoff/sausagewiki/releases/latest), decompress it with `tar Jxf sausagewiki.tar.xz` and put the `sausagewiki` binary into `/usr/local/bin/`
 
  2. Create a system user and group: `useradd -r sausagewiki`
 
